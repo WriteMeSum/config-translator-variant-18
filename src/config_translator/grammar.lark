@@ -1,0 +1,32 @@
+start: declaration* value?
+declaration: "var" NAME ":=" value
+
+?value: dictionary
+      | STRING -> string
+      | BINARY -> binary
+      | expression
+
+dictionary: "dict" "(" [entry ("," entry)* ","?] ")"
+entry: NAME "=" value
+
+expression: "@{" operation "}"
+?operation: "+" operand operand -> add
+          | "-" operand operand -> subtract
+          | "max" operand+ -> maximum
+          | "max" "(" operand ("," operand)* ")" -> maximum
+
+?operand: value
+        | DECIMAL -> decimal
+        | NAME -> reference
+
+NAME: /[_A-Z][_a-zA-Z0-9]*/
+BINARY: /0[bB][01]+(?![_a-zA-Z0-9])/
+DECIMAL: /[0-9]+(?![_a-zA-Z0-9])/
+STRING: /\[\[(?s:.*?)\]\]/
+LINE_COMMENT: /'[^\r\n]*/
+BLOCK_COMMENT: /\{#(?s:.*?)#\}/
+
+%import common.WS
+%ignore WS
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT
