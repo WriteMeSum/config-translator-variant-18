@@ -13,3 +13,14 @@ build:
 
 test:
 	PYTHONPATH=src $(VENV_PYTHON) -m unittest discover -s tests -v
+
+.PHONY: lint demo
+
+lint:
+	$(VENV_PYTHON) -m ruff check src tests scripts
+	$(VENV_PYTHON) scripts/check_rules.py
+
+demo:
+	./run.sh < examples/http.conf
+	./run.sh < examples/greenhouse.conf
+	./run.sh < examples/library.conf
