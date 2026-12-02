@@ -42,10 +42,10 @@ class TranslationTests(unittest.TestCase):
         })
 
     def test_string_and_dictionary_constants(self):
-        """Подставить строку и словарь как значения выражений в объявлении."""
+        """Подставить строковую и словарную константы в итоговый документ."""
         source = """var Name := [[Сервис]]
         var Settings := dict(Label = [[Сеть]])
-        dict(Name = [[Сервис]], Settings = dict(Label = [[Сеть]]))"""
+        dict(Name = @{Name}, Settings = @{Settings})"""
         self.assertEqual(yaml.safe_load(translate(source)), {
             "Name": "Сервис", "Settings": {"Label": "Сеть"},
         })

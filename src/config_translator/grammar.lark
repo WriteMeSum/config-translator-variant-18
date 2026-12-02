@@ -12,6 +12,7 @@ entry: NAME "=" value
 expression: "@{" operation "}"
 ?operation: "+" operand operand -> add
           | "-" operand operand -> subtract
+          | NAME -> reference
           | "max" operand+ -> maximum
           | "max" "(" operand ("," operand)* ")" -> maximum
 
